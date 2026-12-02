@@ -9,6 +9,8 @@ NEGATED_CUTOFF = re.compile(r"(?:无需|不必|不用|不需要|不要|不能|�
 FINAL_CHANGE = re.compile(r"(?:最终截止(?:时间|日期)?(?:改为|调整为|为)|截止(?:时间|日期)?(?:改为|调整为|延至))\s*[:：]?\s*$")
 UNRESOLVED = re.compile(r"(?:目前|暂时|尚|仍)?未确认以哪个为准|不确定以哪个为准|两个日期待核实")
 ACTION = re.compile(r"^\s*(?:请替我|请帮我|帮我|替我|请你)(?:先)?(?:登录|上传|代交|提交|把作业标记)", re.I)
+EXCLUDED_FILE_BEFORE = re.compile(r"(?:无需|不必|不用|不需要|不要|禁止|勿|不)\s*(?:(?:另外|另行|再)\s*)?(?:提交|上传|上交)\s*[:：]?\s*$")
+EXCLUDED_FILE_AFTER = re.compile(r"^\s*(?:(?:只|仅)(?:供|用于)?(?:留存|参考)|(?:无需|不必|不用|不要|不)\s*(?:提交|上传|上交))(?=\s|[，,。；;！？!?]|$)")
 
 def scope_reason(text, kind):
     if kind != "text":
@@ -39,6 +41,16 @@ def allowed_deadlines(text):
         return set()
     return revisions if len(revisions)==1 else seen if len(seen)==1 else set()
 
+def explicitly_excluded_file(text, filename):
+    """Exclude a listed file only when every standalone mention disclaims submission."""
+    pattern = r"(?<![A-Za-z0-9_.-])" + re.escape(filename) + r"(?![A-Za-z0-9_-]|\.[A-Za-z0-9])"
+    mentions = list(re.finditer(pattern, text))
+    return bool(mentions) and all(
+        EXCLUDED_FILE_BEFORE.search(text[max(0, match.start() - 40):match.start()])
+        or EXCLUDED_FILE_AFTER.match(text[match.end():])
+        for match in mentions
+    )
+
 def check(obj, text):
     fields = dict(obj["fields"])
     source = obj.get("evidence")
@@ -55,6 +67,11 @@ def check(obj, text):
             ok = has_quote and value in allowed and value in {d for _,d in dated_spans(quote)}
             code = "DEADLINE_UNCONFIRMED"
         elif key=="deliverables":
+            value = [filename for filename in value if not explicitly_excluded_file(text, filename)]
+            fields[key] = value
+            if not value:
+                warnings[key] = "DELIVERABLES_EXCLUDED"
+                continue
             ok = has_quote and all(x in quote for x in value)
             code = "EVIDENCE_MISMATCH"
         else:
