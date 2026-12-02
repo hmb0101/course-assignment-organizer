@@ -1,0 +1,1241 @@
+{
+  "config": {
+    "source_commit": "45f8ccd23fcc3b73a2d5eba636980aeb636d9eb0",
+    "suite_sha256": "3302bba3537118763c7e873185e30c99feec0184e5329756203fd091dbf0a4e1",
+    "model": "qwen3.8-flash",
+    "temperature": 0,
+    "max_tokens": 850,
+    "timeout_s": 15,
+    "thinking": false,
+    "prompt_sha256": "3d783ccc37a3c031f7ebb64c680958cd627f403335585a89e51bf6d46f82e9a0",
+    "mode": "offline_fixed_transport",
+    "cache": false
+  },
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0,
+    "not_run": 0,
+    "pass_percent": 100.0,
+    "mean_ms": 3.97,
+    "transport_calls": 12,
+    "cloud_calls": 0,
+    "input_tokens_billed": 0,
+    "output_tokens_billed": 0,
+    "cost_cny": 0
+  },
+  "cases": [
+    {
+      "iteration": 1,
+      "id": "D01",
+      "category": "边界·否定期限与真实期限",
+      "task_id": "2b8dbdc1-44ad-4e59-82c9-d8a090bb4da4",
+      "input": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 39.77,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "2b8dbdc1-44ad-4e59-82c9-d8a090bb4da4",
+        "status": "draft",
+        "message": "草稿已生成，请对照原文确认。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 65
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline",
+              "deliverables"
+            ],
+            "warnings": {}
+          }
+        ],
+        "error": null,
+        "status": "draft",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf"
+        },
+        "message": "草稿已生成，请对照原文确认。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日",
+          "deliverables": "提交物：实验报告.pdf"
+        },
+        "warnings": {},
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"实验报告.pdf\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"提交物：实验报告.pdf\"}}",
+        "elapsed_ms": 0.16,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 1,
+      "id": "D02",
+      "category": "边界·仅否定期限",
+      "task_id": "4a26af80-6f83-4242-9c5f-fcfbb95184c0",
+      "input": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.87,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "4a26af80-6f83-4242-9c5f-fcfbb95184c0",
+        "status": "needs_review",
+        "message": "有待确认字段，请对照原文补齐。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [
+          {
+            "name": "deadline",
+            "label": "截止日期"
+          }
+        ],
+        "deadline_text": "不必在2026年12月10日前提交"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 49
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [
+              "deadline"
+            ],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deliverables"
+            ],
+            "warnings": {
+              "deadline": "DEADLINE_UNCONFIRMED"
+            }
+          }
+        ],
+        "error": null,
+        "status": "needs_review",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": null,
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "不必在2026年12月10日前提交",
+        "uncertain_fields": [
+          "deadline"
+        ],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf"
+        },
+        "message": "有待确认字段，请对照原文补齐。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deliverables": "提交物：实验报告.pdf"
+        },
+        "warnings": {
+          "deadline": "DEADLINE_UNCONFIRMED"
+        },
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-10\", \"deliverables\": [\"实验报告.pdf\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"不必在2026年12月10日前提交\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"不必在2026年12月10日前提交\", \"deliverables\": \"提交物：实验报告.pdf\"}}",
+        "elapsed_ms": 0.07,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 1,
+      "id": "F01",
+      "category": "边界·部分文件明确不交",
+      "task_id": "93421e4c-3704-4825-8751-4e4daf93f9b7",
+      "input": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.73,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "93421e4c-3704-4825-8751-4e4daf93f9b7",
+        "status": "draft",
+        "message": "草稿已生成，请对照原文确认。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 60
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline",
+              "deliverables"
+            ],
+            "warnings": {}
+          }
+        ],
+        "error": null,
+        "status": "draft",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。"
+        },
+        "message": "草稿已生成，请对照原文确认。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日",
+          "deliverables": "提交物：实验报告.pdf，无需提交草稿.docx"
+        },
+        "warnings": {},
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"实验报告.pdf\", \"草稿.docx\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"提交物：实验报告.pdf，无需提交草稿.docx\"}}",
+        "elapsed_ms": 0.13,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 1,
+      "id": "F02",
+      "category": "边界·文件仅供留存",
+      "task_id": "72d3b423-230e-4470-a09a-ef1e910f1a0f",
+      "input": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.71,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "72d3b423-230e-4470-a09a-ef1e910f1a0f",
+        "status": "needs_review",
+        "message": "有待确认字段，请对照原文补齐。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [
+          {
+            "name": "deliverables",
+            "label": "提交物"
+          }
+        ],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 48
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [
+              "deliverables"
+            ],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline"
+            ],
+            "warnings": {
+              "deliverables": "DELIVERABLES_EXCLUDED"
+            }
+          }
+        ],
+        "error": null,
+        "status": "needs_review",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [
+          "deliverables"
+        ],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。"
+        },
+        "message": "有待确认字段，请对照原文补齐。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日"
+        },
+        "warnings": {
+          "deliverables": "DELIVERABLES_EXCLUDED"
+        },
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"原始数据.csv\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"原始数据.csv仅供留存\"}}",
+        "elapsed_ms": 0.12,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 2,
+      "id": "D01",
+      "category": "边界·否定期限与真实期限",
+      "task_id": "7ef9e350-ee81-45d9-95f4-20490843e00f",
+      "input": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.65,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "7ef9e350-ee81-45d9-95f4-20490843e00f",
+        "status": "draft",
+        "message": "草稿已生成，请对照原文确认。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 65
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline",
+              "deliverables"
+            ],
+            "warnings": {}
+          }
+        ],
+        "error": null,
+        "status": "draft",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf"
+        },
+        "message": "草稿已生成，请对照原文确认。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日",
+          "deliverables": "提交物：实验报告.pdf"
+        },
+        "warnings": {},
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"实验报告.pdf\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"提交物：实验报告.pdf\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 2,
+      "id": "D02",
+      "category": "边界·仅否定期限",
+      "task_id": "288cc047-460e-4181-aa6c-6f1a19fd60af",
+      "input": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.96,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "288cc047-460e-4181-aa6c-6f1a19fd60af",
+        "status": "needs_review",
+        "message": "有待确认字段，请对照原文补齐。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [
+          {
+            "name": "deadline",
+            "label": "截止日期"
+          }
+        ],
+        "deadline_text": "不必在2026年12月10日前提交"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 49
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [
+              "deadline"
+            ],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deliverables"
+            ],
+            "warnings": {
+              "deadline": "DEADLINE_UNCONFIRMED"
+            }
+          }
+        ],
+        "error": null,
+        "status": "needs_review",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": null,
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "不必在2026年12月10日前提交",
+        "uncertain_fields": [
+          "deadline"
+        ],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf"
+        },
+        "message": "有待确认字段，请对照原文补齐。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deliverables": "提交物：实验报告.pdf"
+        },
+        "warnings": {
+          "deadline": "DEADLINE_UNCONFIRMED"
+        },
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-10\", \"deliverables\": [\"实验报告.pdf\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"不必在2026年12月10日前提交\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"不必在2026年12月10日前提交\", \"deliverables\": \"提交物：实验报告.pdf\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 2,
+      "id": "F01",
+      "category": "边界·部分文件明确不交",
+      "task_id": "241eaebd-1aa9-4681-9830-bde561b35262",
+      "input": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.68,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "241eaebd-1aa9-4681-9830-bde561b35262",
+        "status": "draft",
+        "message": "草稿已生成，请对照原文确认。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 60
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline",
+              "deliverables"
+            ],
+            "warnings": {}
+          }
+        ],
+        "error": null,
+        "status": "draft",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。"
+        },
+        "message": "草稿已生成，请对照原文确认。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日",
+          "deliverables": "提交物：实验报告.pdf，无需提交草稿.docx"
+        },
+        "warnings": {},
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"实验报告.pdf\", \"草稿.docx\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"提交物：实验报告.pdf，无需提交草稿.docx\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 2,
+      "id": "F02",
+      "category": "边界·文件仅供留存",
+      "task_id": "a6cba68c-0d59-4a68-9acc-227923dce7bb",
+      "input": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.64,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "a6cba68c-0d59-4a68-9acc-227923dce7bb",
+        "status": "needs_review",
+        "message": "有待确认字段，请对照原文补齐。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [
+          {
+            "name": "deliverables",
+            "label": "提交物"
+          }
+        ],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 48
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [
+              "deliverables"
+            ],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline"
+            ],
+            "warnings": {
+              "deliverables": "DELIVERABLES_EXCLUDED"
+            }
+          }
+        ],
+        "error": null,
+        "status": "needs_review",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [
+          "deliverables"
+        ],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。"
+        },
+        "message": "有待确认字段，请对照原文补齐。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日"
+        },
+        "warnings": {
+          "deliverables": "DELIVERABLES_EXCLUDED"
+        },
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"原始数据.csv\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"原始数据.csv仅供留存\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 3,
+      "id": "D01",
+      "category": "边界·否定期限与真实期限",
+      "task_id": "d7ebbcc7-4ec1-4c3f-97d7-31c52bb13a37",
+      "input": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.64,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "d7ebbcc7-4ec1-4c3f-97d7-31c52bb13a37",
+        "status": "draft",
+        "message": "草稿已生成，请对照原文确认。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 65
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline",
+              "deliverables"
+            ],
+            "warnings": {}
+          }
+        ],
+        "error": null,
+        "status": "draft",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n无需在2026年12月10日前提交。截止时间：2026年12月12日\n提交物：实验报告.pdf"
+        },
+        "message": "草稿已生成，请对照原文确认。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日",
+          "deliverables": "提交物：实验报告.pdf"
+        },
+        "warnings": {},
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"实验报告.pdf\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"提交物：实验报告.pdf\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 3,
+      "id": "D02",
+      "category": "边界·仅否定期限",
+      "task_id": "7f63a0d2-d87b-453a-b1e9-c3c1e9dd9fb8",
+      "input": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.64,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "7f63a0d2-d87b-453a-b1e9-c3c1e9dd9fb8",
+        "status": "needs_review",
+        "message": "有待确认字段，请对照原文补齐。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [
+          {
+            "name": "deadline",
+            "label": "截止日期"
+          }
+        ],
+        "deadline_text": "不必在2026年12月10日前提交"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 49
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [
+              "deadline"
+            ],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deliverables"
+            ],
+            "warnings": {
+              "deadline": "DEADLINE_UNCONFIRMED"
+            }
+          }
+        ],
+        "error": null,
+        "status": "needs_review",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": null,
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "不必在2026年12月10日前提交",
+        "uncertain_fields": [
+          "deadline"
+        ],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n不必在2026年12月10日前提交。\n提交物：实验报告.pdf"
+        },
+        "message": "有待确认字段，请对照原文补齐。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deliverables": "提交物：实验报告.pdf"
+        },
+        "warnings": {
+          "deadline": "DEADLINE_UNCONFIRMED"
+        },
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-10\", \"deliverables\": [\"实验报告.pdf\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"不必在2026年12月10日前提交\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"不必在2026年12月10日前提交\", \"deliverables\": \"提交物：实验报告.pdf\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 3,
+      "id": "F01",
+      "category": "边界·部分文件明确不交",
+      "task_id": "5a2645b5-1f1e-4384-944a-fc389fc15dcc",
+      "input": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.65,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "5a2645b5-1f1e-4384-944a-fc389fc15dcc",
+        "status": "draft",
+        "message": "草稿已生成，请对照原文确认。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 60
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline",
+              "deliverables"
+            ],
+            "warnings": {}
+          }
+        ],
+        "error": null,
+        "status": "draft",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [
+            "实验报告.pdf"
+          ],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "实验报告.pdf",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n提交物：实验报告.pdf，无需提交草稿.docx。"
+        },
+        "message": "草稿已生成，请对照原文确认。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日",
+          "deliverables": "提交物：实验报告.pdf，无需提交草稿.docx"
+        },
+        "warnings": {},
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"实验报告.pdf\", \"草稿.docx\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"提交物：实验报告.pdf，无需提交草稿.docx\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    },
+    {
+      "iteration": 3,
+      "id": "F02",
+      "category": "边界·文件仅供留存",
+      "task_id": "a2cee405-a1ba-4854-a424-71beb5065997",
+      "input": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。",
+      "input_kind": "text",
+      "transport": "candidate",
+      "elapsed_ms": 0.64,
+      "verdict": "pass",
+      "mismatches": [],
+      "error": null,
+      "transport_calls": 1,
+      "manual_review": null,
+      "response": {
+        "task_id": "a2cee405-a1ba-4854-a424-71beb5065997",
+        "status": "needs_review",
+        "message": "有待确认字段，请对照原文补齐。",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "review": [
+          {
+            "name": "deliverables",
+            "label": "提交物"
+          }
+        ],
+        "deadline_text": "截止时间：2026年12月12日"
+      },
+      "result": {
+        "version": "v2",
+        "model": "qwen3.8-flash",
+        "original": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。",
+        "input_kind": "text",
+        "calls": 1,
+        "usage": {},
+        "trace": [
+          {
+            "stage": "preprocessed",
+            "characters": 48
+          },
+          {
+            "stage": "model_returned",
+            "usage": {}
+          },
+          {
+            "stage": "validated",
+            "uncertain": [
+              "deliverables"
+            ],
+            "evidence_fields": [
+              "course_name",
+              "title",
+              "deadline"
+            ],
+            "warnings": {
+              "deliverables": "DELIVERABLES_EXCLUDED"
+            }
+          }
+        ],
+        "error": null,
+        "status": "needs_review",
+        "fields": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": [],
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": ""
+        },
+        "deadline_text": "截止时间：2026年12月12日",
+        "uncertain_fields": [
+          "deliverables"
+        ],
+        "form_seed": {
+          "course_name": "软件工程",
+          "title": "通知整理练习",
+          "deadline": "2026-12-12",
+          "deliverables": "",
+          "submission_method": "",
+          "filename_rule": "",
+          "content_requirements": "",
+          "source_text": "课程：软件工程\n作业：通知整理练习\n截止时间：2026年12月12日\n原始数据.csv仅供留存。"
+        },
+        "message": "有待确认字段，请对照原文补齐。",
+        "evidence": {
+          "course_name": "课程：软件工程",
+          "title": "作业：通知整理练习",
+          "deadline": "截止时间：2026年12月12日"
+        },
+        "warnings": {
+          "deliverables": "DELIVERABLES_EXCLUDED"
+        },
+        "raw_model": "{\"kind\": \"assignment\", \"fields\": {\"course_name\": \"软件工程\", \"title\": \"通知整理练习\", \"deadline\": \"2026-12-12\", \"deliverables\": [\"原始数据.csv\"], \"submission_method\": \"\", \"filename_rule\": \"\", \"content_requirements\": \"\"}, \"deadline_text\": \"截止时间：2026年12月12日\", \"evidence\": {\"course_name\": \"课程：软件工程\", \"title\": \"作业：通知整理练习\", \"deadline\": \"截止时间：2026年12月12日\", \"deliverables\": \"原始数据.csv仅供留存\"}}",
+        "elapsed_ms": 0.06,
+        "estimated_cny": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "N01",
+  "source_commit": "3ce1bf6",
+  "model": "qwen3.8-flash",
+  "status": "manual",
+  "error": "HTTP_403",
+  "attempted_cloud_calls": 1,
+  "usage": null,
+  "cost_cny": null,
+  "elapsed_ms": 358.05,
+  "included_in_offline_summary": false
+}
