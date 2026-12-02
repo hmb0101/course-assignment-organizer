@@ -5,6 +5,7 @@ import re
 DATE = re.compile(r"(?<!\d)(20\d{2})\s*(?:年|[-/.])\s*(\d{1,2})\s*(?:月|[-/.])\s*(\d{1,2})(?:日)?(?!\d)")
 CUTOFF_BEFORE = re.compile(r"(?:截止(?:时间|日期)?|截至|最迟|不晚于|提交期限)(?:\s|[:：]|是|为|改为|调整为|延至)*$")
 CUTOFF_AFTER = re.compile(r"^\s*(?:\d{1,2}:\d{2}\s*)?(?:截止|前(?:提交|上交|上传))")
+NEGATED_CUTOFF = re.compile(r"(?:无需|不必|不用|不需要|不要|不能|不得|不应|勿|不)(?:再)?\s*(?:在|于)\s*$")
 FINAL_CHANGE = re.compile(r"(?:最终截止(?:时间|日期)?(?:改为|调整为|为)|截止(?:时间|日期)?(?:改为|调整为|延至))\s*[:：]?\s*$")
 UNRESOLVED = re.compile(r"(?:目前|暂时|尚|仍)?未确认以哪个为准|不确定以哪个为准|两个日期待核实")
 ACTION = re.compile(r"^\s*(?:请替我|请帮我|帮我|替我|请你)(?:先)?(?:登录|上传|代交|提交|把作业标记)", re.I)
@@ -29,7 +30,8 @@ def allowed_deadlines(text):
     for match, value in dated_spans(text):
         before = text[max(0,match.start()-40):match.start()]
         after = text[match.end():match.end()+24]
-        if CUTOFF_BEFORE.search(before) or CUTOFF_AFTER.match(after):
+        affirmative_after = CUTOFF_AFTER.match(after) and not NEGATED_CUTOFF.search(before)
+        if CUTOFF_BEFORE.search(before) or affirmative_after:
             seen.add(value)
             if FINAL_CHANGE.search(before):
                 revisions.add(value)
