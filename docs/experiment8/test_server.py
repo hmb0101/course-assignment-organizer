@@ -68,7 +68,7 @@ def main():
     draft.make_draft = generate
     call_command("migrate", verbosity=0)
     call_command("seed_ui_demo")
-    call_command("runserver", f"127.0.0.1:{args.port}", use_reloader=False)
+    call_command("runserver", f"127.0.0.1:{args.port}", use_reloader=False, insecure_serving=True)
 
 
 if __name__ == "__main__":

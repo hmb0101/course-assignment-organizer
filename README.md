@@ -2,22 +2,21 @@
 
 本项目面向需要同时处理多个课程作业通知的大学生，将原始通知整理为可核对的作业要求，集中查看截止时间、提交物、提交方式和文件命名。支持手工录入和提交状态管理，也可在新增作业时生成草稿。
 
-## 当前阶段
+## 最终版本
 
-实验4已完成非AI基础业务闭环：可以手工录入、校验、保存、编辑、删除作业，搜索与按课程筛选，并手动标记“待提交／已提交”。根据使用反馈，界面移除手填步骤与百分比进度，改为直接展示作业要求。状态标记不代表系统已向学习平台上传文件。原有步骤数据仍保留，不再作为提交状态的依据。
-
-更新已有项目后先运行 `python manage.py migrate`，新增提交状态和要求字段，不删除旧作业或步骤。需求 V1 保留为历史基线，本次调整见[迭代记录](docs/experiment4/iteration-record.md)。
+网页端支持粘贴通知、生成草稿、人工确认、保存和编辑作业、搜索与按课程筛选、日历查看和手动维护提交状态。状态标记只更新本机记录。已有项目更新后先执行数据库迁移，迭代背景见[实验四记录](docs/experiment4/iteration-record.md)。
 
 ## 本地运行
 
 ```powershell
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_demo
-python manage.py runserver 127.0.0.1:8000 --insecure
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000 --insecure
 ```
 
-浏览器访问 `http://127.0.0.1:8000/`。
+准备 Python 3.13。演示数据由 `seed_demo` 写入，可省略该步以使用空白数据库。浏览器访问 `http://127.0.0.1:8000/`。
 
 上面的命令只用于本机开发，`--insecure` 在关闭 Django 调试时提供开发静态文件。可通过进程环境中的 `DJANGO_SECRET_KEY` 提供稳定签名密钥，未设置时每次启动生成临时密钥。
 
@@ -36,7 +35,7 @@ python manage.py test
 
 ## 智能整理流程
 
-草稿功能复用 [实验七原型](experiments/experiment7/README.md)。按原型说明配置密钥；如已有本地配置，可在启动 Django 前用 `ASSIGNMENT_AI_ENV` 指向该文件。
+草稿功能复用[实验七原型](experiments/experiment7/README.md)。将根目录的 `.env.example` 复制为 `.env`，填入 `LLM_API_KEY`。配置文件留在本机。也可在启动 Django 前设置进程环境变量 `LLM_API_KEY`，或用 `ASSIGNMENT_AI_ENV` 指向另一份配置文件。站点的 `DJANGO_SECRET_KEY`、`DJANGO_DEBUG` 则由进程环境读取。未配置模型时仍可手工录入。
 
 1. 在“新增作业”左侧粘贴通知，点击“生成草稿”。
 2. 通义千问提取字段，校验通过的结果预填空白项，已有手工输入会保留。
@@ -45,22 +44,20 @@ python manage.py test
 
 等待、取消、重试及浏览器复测见[实验八集成说明](docs/experiment8/README.md)。
 
-## MVP计划范围
+## 功能范围
 
-实验五的“要求核对”使用单独的本地 RAG 模块。启动 Django 前，将 `ASSIGNMENT_RAG_DIR` 指向包含 `rag.py`、`kb/` 和本地 `.env` 的模块目录，左侧导航即可进入问答。点击“仅查看检索结果”只做本地检索。
+网页接收粘贴的通知文字。实验七命令行原型支持读取 `.txt` 和 `.md`。最终提交的核心流程使用草稿运行控制与结果校验。实验五的可选问答模块需另行准备，设置 `ASSIGNMENT_RAG_DIR` 后才显示入口，核心功能无需该模块。
 
-- 文本粘贴和 `.txt`、`.md` 文件导入。
-- 作业关键信息智能提取。
-- 人工确认、修改和保存。
-- 作业列表、详情和提交状态管理。
-- API失败时切换到手工录入。
+图片 OCR、PDF 解析、自动抓取学习通、课表同步和系统级通知未纳入本版。
 
-图片OCR、PDF解析、自动抓取学习通、课表同步和系统级通知暂不纳入本学期MVP。
+## 验证
+
+使用本地虚拟环境运行 `python manage.py test` 检查基础功能。实验九和十的评测、配置和记录见[可靠性测试](experiments/experiment9/README.md)和[安全验收](experiments/experiment10/README.md)。
 
 ## 技术方案
 
 - Python 3.13
-- Django 6
+- Django 6.0.11
 - SQLite
 - 阿里云百炼通义千问
 
