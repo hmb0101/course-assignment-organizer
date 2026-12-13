@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-13",
+  "tested_commit": "534fb4005c28a80245597408799be1f0c539575d",
+  "mode": "live",
+  "sample": {
+    "course_name": "软件工程",
+    "title": "软件测试报告",
+    "deadline": "2026-12-20",
+    "deliverables": "测试报告.pdf"
+  },
+  "model": "qwen3.8-flash",
+  "cloud_calls": 1,
+  "status": "draft",
+  "draft_elapsed_ms": 1326.53,
+  "browser_elapsed_ms": 1354,
+  "usage": {
+    "prompt_tokens": 328,
+    "total_tokens": 433,
+    "completion_tokens": 105
+  },
+  "estimated_cny_using_project_prices": 0.0005459,
+  "actual_charge": null,
+  "saved_and_submission_status_persisted": true
+}
