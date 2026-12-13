@@ -29,6 +29,14 @@ LABELS = {"course_name":"课程", "title":"作业名称", "deadline":"截止日�
           "deliverables":"提交物", "submission_method":"提交方式",
           "filename_rule":"命名规则", "content_requirements":"内容要求"}
 SECRET = re.compile(r"sk-[A-Za-z0-9_-]{15,}|Bearer\s+[A-Za-z0-9_.-]{12,}", re.I)
+CONTACT_EMAIL = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)
+CONTACT_MOBILE = re.compile(r"(?<![0-9])(?:\+86[ -]?)?1[3-9][0-9]{9}(?![0-9])")
+
+
+def redact_contacts(text):
+    text, emails = CONTACT_EMAIL.subn("［邮箱已隐藏］", text)
+    text, mobiles = CONTACT_MOBILE.subn("［手机号已隐藏］", text)
+    return text, emails + mobiles
 
 class DraftError(Exception):
     def __init__(self, code, message):
@@ -139,12 +147,15 @@ def make_draft(original, input_kind, env, call=cloud_call):
             obj = {"kind":"out_of_scope"}
             mark("scope_rejected", by="preflight", reason=reason)
         else:
+            text, removed = redact_contacts(text)
+            if removed:
+                mark("contacts_redacted", count=removed)
             messages = [{"role":"system", "content":settings.PROMPT},
                         {"role":"user", "content":json.dumps({"input_kind":input_kind,"notice":text},ensure_ascii=False)}]
             result["calls"] = 1
             reply = call(messages, env)
             result["usage"] = reply["usage"]
-            result["raw_model"] = SECRET.sub("[REDACTED]", str(reply["raw"]))
+            result["raw_model"], _ = redact_contacts(SECRET.sub("[REDACTED]", str(reply["raw"])))
             mark("model_returned", usage=result["usage"])
             obj = validate(reply["raw"])
         if obj["kind"] == "out_of_scope":

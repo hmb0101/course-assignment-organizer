@@ -29,5 +29,5 @@
 {% if assignment.content_requirements %}
 <details class="source-disclosure"><summary><span><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>查看原始要求</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><div class="source-paper">{{ assignment.source_text|default:"尚未保存原文，可在编辑页补充。"|linebreaksbr }}</div></details>
 {% endif %}
-<div class="detail-bottom"><span class="subtle-text">提交状态由你手动确认，不会代为上传作业。</span><form method="post" action="{% url 'assignment_delete' assignment.pk %}" data-delete-form>{% csrf_token %}<button type="submit" class="text-danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>删除作业</button></form></div>
+<div class="detail-bottom"><span class="subtle-text">提交状态由你手动确认，不会代为上传作业。</span><form method="post" action="{% url 'assignment_delete' assignment.pk %}" data-delete-form data-delete-title="{{ assignment.title }}">{% csrf_token %}<button type="submit" class="text-danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>删除作业</button></form></div>
 {% endblock %}

@@ -2,12 +2,14 @@ const dialog = document.querySelector("#delete-dialog");
 let pendingDeleteForm = null;
 document.querySelectorAll("[data-delete-form]").forEach(form => {
   form.addEventListener("submit", event => {
+    const title = form.dataset.deleteTitle;
     if (!dialog || typeof dialog.showModal !== "function") {
-      if (!window.confirm("删除这条作业及其保存的要求？此操作无法撤销。")) event.preventDefault();
+      if (!window.confirm(`删除「${title}」及其保存的要求？此操作无法撤销。`)) event.preventDefault();
       return;
     }
     event.preventDefault();
     pendingDeleteForm = form;
+    dialog.querySelector("[data-delete-title-preview]").textContent = title;
     dialog.showModal();
   });
 });

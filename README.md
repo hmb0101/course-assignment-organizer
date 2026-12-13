@@ -14,10 +14,12 @@
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_demo
-python manage.py runserver 127.0.0.1:8000
+python manage.py runserver 127.0.0.1:8000 --insecure
 ```
 
 浏览器访问 `http://127.0.0.1:8000/`。
+
+上面的命令只用于本机开发，`--insecure` 在关闭 Django 调试时提供开发静态文件。可通过进程环境中的 `DJANGO_SECRET_KEY` 提供稳定签名密钥，未设置时每次启动生成临时密钥。
 
 清空并恢复演示数据：
 

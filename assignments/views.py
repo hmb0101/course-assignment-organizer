@@ -220,7 +220,7 @@ def assignment_create(request):
                 raise
             form.add_error(None, "同一课程、作业名称和截止时间的记录已存在。")
         else:
-            logger.info("assignment_created id=%s title=%s", assignment.pk, assignment.title)
+            logger.info("assignment_created id=%s", assignment.pk)
             messages.success(request, "作业已保存。")
             return redirect("assignment_detail", pk=assignment.pk)
     return render(request, "assignments/form.html", {"form": form})
@@ -258,9 +258,8 @@ def assignment_submission(request, pk):
 @require_POST
 def assignment_delete(request, pk):
     assignment = get_object_or_404(Assignment, pk=pk)
-    title = assignment.title
     assignment.delete()
-    logger.info("assignment_deleted title=%s", title)
+    logger.info("assignment_deleted id=%s", pk)
     messages.success(request, "作业已删除。")
     return redirect("assignment_list")
 
@@ -277,5 +276,5 @@ def step_toggle(request, pk):
 
 
 def custom_404(request, exception):
-    logger.warning("page_not_found path=%s", request.path)
+    logger.warning("page_not_found")
     return render(request, "404.html", status=404)

@@ -7,7 +7,7 @@
   <title>{% block title %}我的作业{% endblock %} · 课程作业</title>
   <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'app.css' %}?v=9">
-  <script src="{% static 'app.js' %}?v=6" defer></script>
+  <script src="{% static 'app.js' %}?v=7" defer></script>
 </head>
 <body>
 {% include 'components/icons.html' %}
@@ -42,6 +42,6 @@
   </div>
 </div>
 <div class="sr-only" id="interaction-status" role="status" aria-live="polite"></div>
-<dialog id="delete-dialog" class="confirm-dialog"><h2>删除这条作业？</h2><p>这条作业及其保存的要求将被删除，此操作无法撤销。</p><div class="dialog-actions"><button type="button" class="button" data-dialog-cancel>保留作业</button><button type="button" class="button button-danger" data-dialog-confirm>确认删除</button></div></dialog>
+<dialog id="delete-dialog" class="confirm-dialog"><h2>删除这条作业？</h2><p data-delete-title-preview></p><p>这条作业及其保存的要求将被删除，此操作无法撤销。</p><div class="dialog-actions"><button type="button" class="button" data-dialog-cancel>保留作业</button><button type="button" class="button button-danger" data-dialog-confirm>确认删除</button></div></dialog>
 </body>
 </html>

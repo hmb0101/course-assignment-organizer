@@ -1,13 +1,14 @@
 import os
 from pathlib import Path
+from secrets import token_urlsafe
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LOG_DIR = BASE_DIR / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
-SECRET_KEY = "development-only-secret-key"
-DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or token_urlsafe(48)
+DEBUG = os.getenv("DJANGO_DEBUG", "0") == "1"
 UI_DEMO = os.getenv("UI_DEMO", "0") == "1"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
 
