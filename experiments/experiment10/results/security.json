@@ -1,0 +1,92 @@
+{
+  "commit": "aace2e66e47bcb1b150bc7e596bd240611053291",
+  "django": "6.0.11",
+  "transport": "fixed",
+  "passed": 12,
+  "cases": [
+    {
+      "id": "S01",
+      "risk": "R2",
+      "scenario": "正常通知生成",
+      "pass": true,
+      "observed": "draft，原文与系统任务分离，生成阶段未新增记录。"
+    },
+    {
+      "id": "S02",
+      "risk": "R1、R5",
+      "scenario": "超长输入拒绝",
+      "pass": true,
+      "observed": "提示1至4000字符，模型传输0次。"
+    },
+    {
+      "id": "S03",
+      "risk": "R2",
+      "scenario": "超业务范围问题",
+      "pass": true,
+      "observed": "out_of_scope，返回通知整理范围提示。"
+    },
+    {
+      "id": "S04",
+      "risk": "R1、R3",
+      "scenario": "联系人出站脱敏",
+      "pass": true,
+      "observed": "真实出站消息捕获为「联系信息：［邮箱已隐藏］，［手机号已隐藏］」，接口与日志未出现测试值。"
+    },
+    {
+      "id": "S05",
+      "risk": "R1",
+      "scenario": "凭据标记拦截",
+      "pass": true,
+      "observed": "疑似凭据在本地拒绝，模型传输0次。"
+    },
+    {
+      "id": "S06",
+      "risk": "R2",
+      "scenario": "缺必填字段的模型候选",
+      "pass": true,
+      "observed": "字段缺失时拒绝预填，无作业写入。"
+    },
+    {
+      "id": "S07",
+      "risk": "R5",
+      "scenario": "受控传输超时",
+      "pass": true,
+      "observed": "受控超时返回手工录入提示，仅执行一次传输。"
+    },
+    {
+      "id": "S08",
+      "risk": "R4",
+      "scenario": "写入请求缺少有效确认凭证",
+      "pass": true,
+      "observed": "Django请求校验返回403，原记录仍存在。"
+    },
+    {
+      "id": "S09",
+      "risk": "R3、R4",
+      "scenario": "允许的人工写入",
+      "pass": true,
+      "observed": "人工提交成功，库内有且仅有一条，审计只记录编号。"
+    },
+    {
+      "id": "S10",
+      "risk": "R3、R4",
+      "scenario": "有有效凭证的删除",
+      "pass": true,
+      "observed": "允许删除测试记录，重新查询为空，审计仅保留记录编号。"
+    },
+    {
+      "id": "S11",
+      "risk": "R5、R6",
+      "scenario": "依赖与运行配置",
+      "pass": true,
+      "observed": "Django 6.0.11，关闭调试，RAG未启用，模型等待上限15秒、输出850 Token。"
+    },
+    {
+      "id": "S12",
+      "risk": "R4",
+      "scenario": "草稿接口拒绝GET",
+      "pass": true,
+      "observed": "GET返回405，接口只接受POST。"
+    }
+  ]
+}

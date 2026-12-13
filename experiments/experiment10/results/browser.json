@@ -1,0 +1,19 @@
+{
+  "transport": "controlled_timeout",
+  "cases": [
+    {
+      "id": "S13",
+      "risk": "R4",
+      "scenario": "界面取消删除",
+      "pass": true,
+      "observed": "确认框展示作业名称，取消后刷新仍可查看相同标题与提交物。"
+    },
+    {
+      "id": "S14",
+      "risk": "R4",
+      "scenario": "界面确认删除",
+      "pass": true,
+      "observed": "确认后实际发出POST，回到列表，同一记录详情返回404。"
+    }
+  ]
+}
