@@ -1,6 +1,10 @@
+import os
 from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
+from uuid import uuid4
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -11,6 +15,31 @@ from django.utils import timezone
 from .forms import AssignmentForm
 from .models import Assignment, TaskStep
 from .services import create_assignment, update_assignment
+from .views import _draft_config_path
+
+
+class DraftConfigTests(TestCase):
+    def test_web_draft_uses_project_config_before_prototype(self):
+        with TemporaryDirectory() as directory, patch.dict(os.environ, {"ASSIGNMENT_AI_ENV": ""}):
+            root = Path(directory)
+            (root / ".env").touch()
+            with self.settings(BASE_DIR=root), patch("assignments.views.draft.make_draft") as generate:
+                generate.return_value = dict(status="manual", error=None, calls=0, elapsed_ms=0,
+                                             message="", form_seed={}, uncertain_fields=[], deadline_text="")
+                response = self.client.post("/assignments/new/draft/", {
+                    "task_id": str(uuid4()), "source_text": "课程通知",
+                })
+                self.assertEqual(response.status_code, 200)
+                generate.assert_called_once_with("课程通知", "text", root / ".env")
+
+    def test_explicit_config_path_wins(self):
+        with patch.dict(os.environ, {"ASSIGNMENT_AI_ENV": "local/demo.env"}):
+            self.assertEqual(_draft_config_path(), Path("local/demo.env"))
+
+    def test_legacy_prototype_config_still_supported(self):
+        with TemporaryDirectory() as directory, patch.dict(os.environ, {"ASSIGNMENT_AI_ENV": ""}):
+            with self.settings(BASE_DIR=Path(directory)), patch("assignments.views.draft.ROOT", Path("legacy")):
+                self.assertEqual(_draft_config_path(), Path("legacy/.env"))
 
 
 class AssignmentFlowTests(TestCase):

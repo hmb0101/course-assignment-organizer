@@ -6,7 +6,6 @@ import json
 import os
 from pathlib import Path
 from statistics import mean
-import subprocess
 import sys
 from time import perf_counter
 from unittest.mock import patch
@@ -116,6 +115,7 @@ def main():
     django.setup()
     from assignments.models import Assignment
     from experiments.experiment7 import draft
+    from experiments.revision import source_commit
 
     call_command("migrate", verbosity=0)
     client = Client(raise_request_exception=False)
@@ -135,7 +135,7 @@ def main():
     times = [row["elapsed_ms"] for row in rows if "elapsed_ms" in row]
     report = {
         "config": {
-            "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "source_commit": source_commit(),
             "suite_sha256": sha256(case_data).hexdigest(),
             "model": draft.settings.MODEL, "temperature": draft.settings.TEMPERATURE,
             "max_tokens": draft.settings.MAX_TOKENS, "timeout_s": draft.settings.TIMEOUT,

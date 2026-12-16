@@ -4,7 +4,6 @@ from datetime import timedelta
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 from unittest import TestCase
 from unittest.mock import patch
@@ -34,6 +33,7 @@ def main():
     from assignments.models import Assignment
     from assignments.requirements_qa import rag
     from experiments.experiment7 import draft
+    from experiments.revision import source_commit
 
     call_command("migrate", verbosity=0)
     by_id = {c["id"]: c for c in json.loads(CASES.read_text(encoding="utf-8"))}
@@ -178,7 +178,7 @@ def main():
     for number, risk, title, check in cases:
         case(number, risk, title, check)
 
-    payload = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+    payload = {"commit": source_commit(),
                "django": django.get_version(), "transport": "fixed", "passed": sum(row["pass"] for row in rows),
                "cases": rows}
     args.output.parent.mkdir(parents=True, exist_ok=True)

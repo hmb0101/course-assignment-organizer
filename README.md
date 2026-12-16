@@ -52,7 +52,15 @@ python manage.py test
 
 ## 验证
 
-使用本地虚拟环境运行 `python manage.py test` 检查基础功能。实验九和十的评测、配置和记录见[可靠性测试](experiments/experiment9/README.md)和[安全验收](experiments/experiment10/README.md)。
+在项目根目录按下列步骤检查基础功能、草稿回归和安全用例。两份结果文件需要使用新文件名。脚本采用独立测试库和固定模型返回，可以离线运行。解压提交包运行时，结果中的 Git 版本字段为空，提交版本见设计与实现文档。
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test
+.\.venv\Scripts\python.exe experiments/experiment9/evaluate.py --output regression.json
+.\.venv\Scripts\python.exe experiments/experiment10/checks.py security.json
+```
+
+查看[可靠性测试](experiments/experiment9/README.md)、[安全验收](experiments/experiment10/README.md)和[一次线上生成记录](docs/final-live-check.json)。
 
 ## 技术方案
 

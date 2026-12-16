@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from uuid import UUID, uuid4
 
+from django.conf import settings
 from django.contrib import messages
 from django.db import IntegrityError
 from django.http import HttpResponseBadRequest, JsonResponse
@@ -162,8 +163,18 @@ def assignment_list(request):
     return render(request, "assignments/list.html", context)
 
 
+def _draft_config_path():
+    override = os.environ.get("ASSIGNMENT_AI_ENV")
+    if override:
+        return Path(override)
+    project_env = settings.BASE_DIR / ".env"
+    if project_env.is_file():
+        return project_env
+    return draft.ROOT / ".env"
+
+
 def _generate_draft(original, task_id):
-    env = Path(os.environ.get("ASSIGNMENT_AI_ENV", draft.ROOT / ".env"))
+    env = _draft_config_path()
     result = draft.make_draft(original, "text", env)
     logger.info(
         "assignment_draft task=%s status=%s error=%s calls=%d elapsed_ms=%s",
