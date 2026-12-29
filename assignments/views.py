@@ -234,6 +234,13 @@ def assignment_create(request):
             logger.info("assignment_created id=%s", assignment.pk)
             messages.success(request, "作业已保存。")
             return redirect("assignment_detail", pk=assignment.pk)
+    # A rejected save re-renders the form. Only the untouched draft fields
+    # should still be cleared on discard or when the original notice changes.
+    if form.is_bound:
+        seeded = set(request.POST.getlist("draft_field"))
+        for name in draft.FIELD_NAMES:
+            if name in seeded:
+                form.fields[name].widget.attrs["data-draft-seeded"] = True
     return render(request, "assignments/form.html", {"form": form})
 
 

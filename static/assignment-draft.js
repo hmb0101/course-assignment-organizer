@@ -132,6 +132,17 @@ if (draftForm && window.fetch && window.AbortController && window.crypto?.random
     }
   }
 
+  // On a validation error Django returns the submitted values as defaults.
+  for (const field of draftForm.querySelectorAll("[data-draft-seeded]")) {
+    if (field.defaultValue) seeded.set(field, field.defaultValue);
+  }
+  pendingControls(false);
+
+  draftForm.addEventListener("formdata", event => {
+    for (const [field, value] of seeded) {
+      if (field.value === value) event.formData.append("draft_field", field.name);
+    }
+  });
   draftForm.addEventListener("submit", event => {
     if (event.submitter === generate) {
       event.preventDefault();
