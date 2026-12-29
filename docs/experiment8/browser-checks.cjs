@@ -195,10 +195,24 @@ async function revised(page, context) {
   await page.goto(formURL);
   await begin(page, original);
   await status(page, "draft");
+  await input(page, "deliverables").fill("手工修改的附件.pdf");
   await page.getByRole("button", { name: "保存作业" }).click();
   await page.locator(".form-alert").waitFor();
   assert.match(await page.locator(".form-alert").innerText(), /已存在/);
   report("T09", "再次保存同一课程、作业和日期，页面提示记录已存在");
+
+  const replacement = notice("第二次通知").replace(chineseDate(deadline), chineseDate(dateAfter(10)));
+  await input(page, "source_text").fill(replacement);
+  assert.equal(await input(page, "title").inputValue(), "");
+  assert.equal(await input(page, "deadline").inputValue(), "");
+  assert.equal(await input(page, "deliverables").inputValue(), "手工修改的附件.pdf");
+  await generates(page).click();
+  await status(page, "draft");
+  assert.equal(await input(page, "title").inputValue(), "第二次通知");
+  assert.equal(await input(page, "deadline").inputValue(), dateAfter(10));
+  await checkSaved(page, "第二次通知");
+  assert.match(await page.locator("main").innerText(), /手工修改的附件\.pdf/);
+  report("T09a", "保存校验失败后换通知重试，更新预填标题和日期，保留手工修改");
 
   await page.goto(formURL);
   await begin(page, "请帮我登录学习通并提交文件");

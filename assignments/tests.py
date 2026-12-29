@@ -111,6 +111,20 @@ class AssignmentFlowTests(TestCase):
         self.assertIn("记录已存在", str(response.context["form"].errors))
         self.assertEqual(Assignment.objects.count(), 1)
 
+    def test_rejected_save_marks_only_draft_fields_for_the_next_render(self):
+        payload = self.valid_payload(
+            course_name=self.assignment.course_name, title=self.assignment.title,
+            draft_field=["title", "deadline", "source_text", "unknown"],
+        )
+        response = self.client.post(reverse("assignment_create"), payload)
+        form = response.context["form"]
+        self.assertIn("记录已存在", str(form.errors))
+        marked = {name for name, field in form.fields.items() if field.widget.attrs.get("data-draft-seeded")}
+        self.assertEqual(marked, {"title", "deadline"})
+        self.assertEqual(form["source_text"].value(), payload["source_text"])
+        self.assertNotContains(self.client.get(reverse("assignment_create")), "data-draft-seeded")
+        self.assertEqual(Assignment.objects.count(), 1)
+
     def test_edit_assignment_preserves_legacy_steps_and_submission_state(self):
         self.assignment.is_submitted = True
         self.assignment.save(update_fields=["is_submitted"])
